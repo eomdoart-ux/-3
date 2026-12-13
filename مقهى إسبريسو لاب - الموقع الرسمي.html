@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إسبريسو لاب | Espresso Lab - قهوة مختصة ومخبوزات طازجة</title>
+    
+    <!-- خطوط جوجل العربية الاحترافية (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        espresso: {
+                            950: '#140E0B',
+                            900: '#1E1510',
+                            800: '#2C1E17',
+                            700: '#432E23',
+                            600: '#5C3F30',
+                        },
+                        crema: {
+                            50: '#FCF9F5',
+                            100: '#F6EFE6',
+                            200: '#EADBC8',
+                            300: '#D8BE9E',
+                            400: '#C59B6D',
+                            500: '#B07D48',
+                            600: '#8F6032',
+                        },
+                        whatsapp: {
+                            500: '#25D366',
+                            600: '#1EBE5D',
+                            700: '#128C7E',
+                        }
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(30, 21, 16, 0.08)',
+                        'warm-lg': '0 20px 40px -10px rgba(30, 21, 16, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FCF9F5;
+            color: #1E1510;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B07D48;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8F6032;
+        }
+        /* تأثير نبض خفيف لزر الواتساب العائم */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crema-500 selection:text-white overflow-x-hidden">
+
+    <!-- شريط علوي للإعلانات السريعة -->
+    <div class="bg-espresso-900 text-crema-100 text-xs sm:text-sm py-2 px-4 text-center border-b border-espresso-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+            <span><i class="fa-solid fa-mug-hot text-crema-400 ml-1"></i> تحميص طازج يومياً 100% حبوب أرابيكا مختصة</span>
+            <span class="hidden sm:inline text-espresso-600">|</span>
+            <a href="#menu" class="underline decoration-crema-400 hover:text-crema-300 transition">اطلب الآن واستلم من الفرع بدون انتظار عبر واتساب</a>
+        </div>
+    </div>
+
+    <!-- القائمة العلوية الرئيسية (Header / Navbar) -->
+    <header id="navbar" class="sticky top-0 z-40 bg-crema-50/90 backdrop-blur-md border-b border-crema-200/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-espresso-900 text-crema-300 flex items-center justify-center shadow-md group-hover:bg-crema-500 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-flask text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-xl text-espresso-900 tracking-tight leading-none">إسبريسو لاب</span>
+                        <span class="block text-[11px] font-semibold tracking-widest text-crema-600 uppercase mt-1">ESPRESSO LAB EGYPT</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل لسطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-espresso-800">
+                    <a href="#home" class="hover:text-crema-600 transition">الرئيسية</a>
+                    <a href="#menu" class="hover:text-crema-600 transition">قائمة المشروبات والمخبوزات</a>
+                    <a href="#about" class="hover:text-crema-600 transition">قصتنا والمحمصة</a>
+                    <a href="#booking" class="hover:text-crema-600 transition">حجز طاولة</a>
+                    <a href="#branches" class="hover:text-crema-600 transition">الفروع وساعات العمل</a>
+                </nav>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر سلة الطلبات -->
+                    <button onclick="toggleCartDrawer()" aria-label="سلة الطلبات" class="relative p-3 rounded-2xl bg-crema-100 hover:bg-crema-200 text-espresso-900 transition flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-bold">طلبي</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-crema-500 text-white text-xs font-bold flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- زر تواصل واتساب مباشر -->
+                    <button onclick="openDirectWhatsApp('استفسار عام')" class="hidden sm:inline-flex items-center gap-2 bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition transform active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تواصل واتساب</span>
+                    </button>
+
+                    <!-- زر قائمة الجوال -->
+                    <button onclick="toggleMobileMenu()" aria-label="القائمة" class="lg:hidden p-3 rounded-2xl bg-espresso-900 text-crema-100 hover:bg-espresso-800 transition">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-crema-50 border-t border-crema-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-espresso-900 hover:bg-crema-100">الرئيسية</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-espresso-900 hover:bg-crema-100">قائمة المشروبات والمخبوزات</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-espresso-900 hover:bg-crema-100">قصتنا والمحمصة</a>
+            <a href="#booking" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-espresso-900 hover:bg-crema-100">حجز طاولة</a>
+            <a href="#branches" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-bold text-espresso-900 hover:bg-crema-100">الفروع وساعات العمل</a>
+            <div class="pt-2">
+                <button onclick="openDirectWhatsApp('استفسار عبر الموقع'); toggleMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-whatsapp-600 text-white font-bold py-3.5 rounded-2xl shadow">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>اطلب أو استفسر عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-espresso-950 text-crema-50">
+        <!-- صورة خلفية مع تدرج لوني دافئ -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1E1510/D8BE9E?text=Espresso+Lab+Specialty+Coffee';"
+                 alt="قهوة مختصة إسبريسو لاب" 
+                 class="w-full h-full object-cover object-center opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-l from-espresso-950 via-espresso-950/85 to-espresso-900/50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso-800/80 border border-crema-500/30 text-crema-300 text-sm font-medium backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-crema-400 animate-ping"></span>
+                        <span>مفتوح الآن في القاهرة والإسكندرية • قهوة مختصة بمعايير عالمية</span>
+                    </div>
+
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-white">
+                        حيث تلتقي <span class="text-crema-400">دقة التحميص</span> مع دفء اللحظة
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-crema-200 leading-relaxed max-w-2xl">
+                        في <strong>إسبريسو لاب</strong>، ننتقي أجود محاصيل البن المختص من إثيوبيا وكولومبيا والبرازيل، ونحمصها بعناية لنقدم لك كوباً استثنائياً، مع مخبوزات فرنسية طازجة ومساحة ملهمة للعمل والاسترخاء.
+                    </p>
+
+                    <!-- أزرار الدعوة لاتخاذ إجراء (CTAs) -->
+                    <div class="flex flex-wrap items-center gap-4 pt-3">
+                        <a href="#menu" class="w-full sm:w-auto text-center bg-crema-500 hover:bg-crema-600 text-white font-bold px-8 py-4 rounded-2xl shadow-warm-lg transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-mug-saucer ml-2"></i>
+                            استكشف القائمة واطلب
+                        </a>
+                        <button onclick="openDirectWhatsApp('مرحباً إسبريسو لاب، أرغب في الاستفسار أو طلب مشروب')" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold px-8 py-4 rounded-2xl shadow-warm-lg transition transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>اطلب مباشرة عبر واتساب</span>
+                        </button>
+                    </div>
+
+                    <!-- مؤشرات سريعة (Trust Badges) -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-espresso-800/80 max-w-lg">
+                        <div>
+                            <span class="block font-heading text-2xl sm:text-3xl font-extrabold text-crema-400">+88</span>
+                            <span class="text-xs sm:text-sm text-crema-200">تقييم جودة حبوب البن (SCA)</span>
+                        </div>
+                        <div>
+                            <span class="block font-heading text-2xl sm:text-3xl font-extrabold text-crema-400">6 فروع</span>
+                            <span class="text-xs sm:text-sm text-crema-200">في القاهرة والإسكندرية</span>
+                        </div>
+                        <div>
+                            <span class="block font-heading text-2xl sm:text-3xl font-extrabold text-crema-400">4.9 ★</span>
+                            <span class="text-xs sm:text-sm text-crema-200">تقييم ضيوفنا الدائمين</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة العرض الترويجي السريع (Signature Drink Card) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-espresso-900/85 backdrop-blur-md border border-crema-500/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-crema-500/20 text-crema-300 text-xs font-bold">الأكثر طلباً هذا الأسبوع</span>
+                            <span class="text-crema-400 font-bold text-sm"><i class="fa-solid fa-fire ml-1"></i> ترشيح الباريستا</span>
+                        </div>
+                        <div class="relative rounded-2xl overflow-hidden h-56 mb-5 bg-espresso-800">
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x500/2C1E17/EADBC8?text=Spanish+Latte+Signature';"
+                                 alt="سبانيش لاتيه مثلج" class="w-full h-full object-cover">
+                            <div class="absolute bottom-3 left-3 bg-espresso-950/90 text-crema-300 px-3.5 py-1.5 rounded-xl font-bold text-sm">
+                                115 ج.م
+                            </div>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">سبانيش لاتيه محمصة اللاب (Signature)</h3>
+                        <p class="text-crema-200 text-sm leading-relaxed mb-5">
+                            جرعة مزدوجة من إسبريسو إثيوبيا المحمص طازجاً، ممزوجة بالحليب الكريمي المكثف وثلج نقي لمذاق غني ومتوازن.
+                        </p>
+                        <div class="flex gap-3">
+                            <button onclick="addToCartById(2)" class="flex-1 bg-crema-500 hover:bg-crema-600 text-white font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>أضف لطلبك</span>
+                            </button>
+                            <button onclick="quickSingleItemWhatsApp('سبانيش لاتيه محمصة اللاب (Signature)', 115)" class="bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2" title="اطلب هذا المشروب فوراً عبر واتساب">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span class="hidden sm:inline">اطلبه الآن</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات القياسية للمقهى (Standard Cafe Amenities) -->
+    <section class="py-14 bg-crema-100/70 border-b border-crema-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-warm border border-crema-200/60 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crema-100 text-crema-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-espresso-900 mb-1">تحميص أسبوعي طازج</h3>
+                        <p class="text-sm text-espresso-700 leading-relaxed">نحمص حبوب البن في محمصتنا الخاصة لضمان أقصى درجات النكهة والعطرية.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-warm border border-crema-200/60 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crema-100 text-crema-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-espresso-900 mb-1">مساحة عمل وإنترنت فائق</h3>
+                        <p class="text-sm text-espresso-700 leading-relaxed">مقاعد مريحة، مخارج كهرباء عند كل طاولة، وواي فاي مجاني عالي السرعة.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-warm border border-crema-200/60 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-crema-100 text-crema-600 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-solid fa-croissant"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-espresso-900 mb-1">مخبوزات تُخبز فجراً</h3>
+                        <p class="text-sm text-espresso-700 leading-relaxed">كرواسون بالزبدة الفرنسية، سينابون، وتشيز كيك يُحضر يومياً في مطبخنا.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl shadow-warm border border-crema-200/60 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-whatsapp-500/15 text-whatsapp-700 flex items-center justify-center shrink-0 text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-espresso-900 mb-1">طلب واستلام سريع</h3>
+                        <p class="text-sm text-espresso-700 leading-relaxed">جهز طلبك من القائمة وأرسله مباشرة لواتساب الفرع ليستقبلك جاهزاً.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم القائمة التفاعلية وبناء الطلب (Interactive Menu & Order Builder) -->
+    <section id="menu" class="py-20 bg-crema-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-crema-600 font-bold text-sm tracking-wider uppercase">قائمة إسبريسو لاب</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-espresso-900 mt-2 mb-4">
+                    اختر مشروبك المفضل وأرسله عبر واتساب
+                </h2>
+                <p class="text-espresso-700 text-base sm:text-lg">
+                    يمكنك إضافة الأصناف إلى سلة طلبك وتحديد الفرع ونوع الحليب، أو طلب أي صنف بضغطة زر واحدة مباشرة على واتساب المقهى.
+                </p>
+            </div>
+
+            <!-- شريط البحث والتصنيفات -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 bg-white p-4 rounded-3xl shadow-warm border border-crema-200/70">
+                <!-- أزرار الفئات -->
+                <div id="category-filters" class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
+                    <button data-category="all" class="cat-btn active px-5 py-2.5 rounded-2xl text-sm font-bold bg-espresso-900 text-white whitespace-nowrap transition">الكل</button>
+                    <button data-category="hot" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-crema-100 text-espresso-800 hover:bg-crema-200 whitespace-nowrap transition">قهوة ساخنة</button>
+                    <button data-category="cold" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-crema-100 text-espresso-800 hover:bg-crema-200 whitespace-nowrap transition">قهوة مثلجة</button>
+                    <button data-category="specialty" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-crema-100 text-espresso-800 hover:bg-crema-200 whitespace-nowrap transition">تقطير ومختصة</button>
+                    <button data-category="bakery" class="cat-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-crema-100 text-espresso-800 hover:bg-crema-200 whitespace-nowrap transition">مخبوزات وحلويات</button>
+                </div>
+
+                <!-- حقل البحث -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="menu-search" placeholder="ابحث عن مشروب أو حلوى..." 
+                           class="w-full bg-crema-50 border border-crema-200 rounded-2xl py-2.5 pr-10 pl-4 text-sm text-espresso-900 focus:outline-none focus:border-crema-500 transition">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-crema-500 text-sm"></i>
+                </div>
+            </div>
+
+            <!-- شبكة عرض الأصناف (Menu Grid) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- يتم تعبئتها ديناميكياً عبر JavaScript -->
+            </div>
+
+            <!-- رسالة عند عدم وجود نتائج بحث -->
+            <div id="no-results" class="hidden text-center py-12">
+                <i class="fa-solid fa-mug-hot text-4xl text-crema-400 mb-3"></i>
+                <p class="text-lg font-bold text-espresso-800">لم نجد صنفاً يطابق بحثك</p>
+                <button onclick="resetMenuFilters()" class="mt-3 text-sm font-bold text-crema-600 underline">عرض القائمة بالكامل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قصتنا والمحمصة (Our Story & Craft) -->
+    <section id="about" class="py-20 bg-espresso-900 text-crema-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x700/2C1E17/D8BE9E?text=Barista+Craft';"
+                         alt="تحضير القهوة المختصة" class="rounded-3xl h-72 sm:h-80 w-full object-cover shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x700/432E23/EADBC8?text=Fresh+Roastery';"
+                         alt="حبوب القهوة المحمصة" class="rounded-3xl h-72 sm:h-80 w-full object-cover shadow-xl mt-8">
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-crema-400 font-bold text-sm tracking-wider uppercase">قصتنا منذ 2014</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-snug">
+                        مختبر شغف حقيقي لصناعة القهوة في قلب مصر
+                    </h2>
+                    <p class="text-crema-200 leading-relaxed text-base sm:text-lg">
+                        بدأت رحلة <strong>إسبريسو لاب (Espresso Lab)</strong> من إيمان بسيط: أن القهوة ليست مجرد مشروب صباحي، بل هي علم وفن وتجربة إنسانية متكاملة. نعمل مباشرة مع مزارع البن المختص حول العالم، ونتحكم في كل درجة حرارة أثناء التحميص لنبرز الإيحاءات الطبيعية من الشوكولاتة الداكنة والفواكه الاستوائية والمكسرات المحمصة.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-espresso-800/70 p-4 rounded-2xl border border-espresso-700">
+                            <h4 class="font-heading font-bold text-crema-300 mb-1"><i class="fa-solid fa-award ml-2"></i>باريستا معتمدون</h4>
+                            <p class="text-xs text-crema-200 leading-relaxed">فريقنا مدرب وفق معايير جمعية القهوة المختصة العالمية (SCA).</p>
+                        </div>
+                        <div class="bg-espresso-800/70 p-4 rounded-2xl border border-espresso-700">
+                            <h4 class="font-heading font-bold text-crema-300 mb-1"><i class="fa-solid fa-leaf ml-2"></i>خيارات نباتية وصحية</h4>
+                            <p class="text-xs text-crema-200 leading-relaxed">يتوفر حليب الشوفان واللوز وجوز الهند، بالإضافة لبدائل السكر الطبيعية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حجز الطاولات والاجتماعات عبر واتساب (Table Reservation) -->
+    <section id="booking" class="py-20 bg-crema-100/60 border-b border-crema-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-warm-lg border border-crema-200/80 overflow-hidden grid md:grid-cols-12">
+                <!-- الجانب التعريفي -->
+                <div class="md:col-span-5 bg-espresso-900 text-crema-50 p-8 sm:p-10 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-crema-500/20 text-crema-300 text-xs font-bold">حجز فوري بدون مكالمات</span>
+                        <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">احجز طاولتك أو مساحة عملك</h3>
+                        <p class="text-crema-200 text-sm leading-relaxed">
+                            سواء كنت تخطط لاجتماع عمل هادئ، جلسة مذاكرة، أو لقاء مع الأصدقاء، املأ البيانات وسيتم إرسال طلب الحجز مباشرة إلى واتساب الفرع لتأكيده فوراً.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-8 border-t border-espresso-800 text-sm text-crema-200">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-crema-400"></i>
+                            <span>تأكيد الحجز خلال أقل من 5 دقائق</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-users text-crema-400"></i>
+                            <span>تتوفر طاولات للمجموعات حتى 12 فرداً</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-plug text-crema-400"></i>
+                            <span>منطقة هادئة مخصصة لأجهزة اللابتوب</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نموذج الحجز -->
+                <form id="booking-form" onsubmit="submitTableBooking(event)" class="md:col-span-7 p-8 sm:p-10 space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-espresso-900 mb-1.5">الاسم الكريم *</label>
+                            <input type="text" id="book-name" required placeholder="مثال: أحمد محمود" 
+                                   class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-espresso-900 mb-1.5">اختر الفرع *</label>
+                            <select id="book-branch" class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                                <option value="فرع الزمالك - شارع البرازيل">فرع الزمالك - شارع البرازيل</option>
+                                <option value="فرع المعادي - شارع 9">فرع المعادي - شارع 9</option>
+                                <option value="فرع الشيخ زايد - أركان بلازا">فرع الشيخ زايد - أركان بلازا</option>
+                                <option value="فرع التجمع الخامس - كايرو فيستيفال">فرع التجمع الخامس - كايرو فيستيفال</option>
+                                <option value="فرع الإسكندرية - كفر عبده / سيدي جابر">فرع الإسكندرية - كفر عبده</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-espresso-900 mb-1.5">التاريخ *</label>
+                            <input type="date" id="book-date" required 
+                                   class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-espresso-900 mb-1.5">الوقت *</label>
+                            <input type="time" id="book-time" value="19:00" required 
+                                   class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-espresso-900 mb-1.5">عدد الأفراد *</label>
+                            <select id="book-guests" class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                                <option value="فرد واحد (جلسة عمل)">فرد واحد (جلسة عمل)</option>
+                                <option value="شخصان (2)">شخصان (2)</option>
+                                <option value="3 - 4 أشخاص">3 - 4 أشخاص</option>
+                                <option value="5 - 8 أشخاص">5 - 8 أشخاص</option>
+                                <option value="أكثر من 8 أشخاص">أكثر من 8 أشخاص</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-espresso-900 mb-1.5">تفضيل الجلسة وملاحظات إضافية</label>
+                        <input type="text" id="book-notes" placeholder="مثال: جلسة خارجية (Outdoor) أو طاولة قريبة من مصدر كهرباء..." 
+                               class="w-full bg-crema-50 border border-crema-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-crema-500">
+                    </div>
+
+                    <button type="submit" class="w-full bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold py-4 px-6 rounded-2xl shadow-warm transition flex items-center justify-center gap-2.5 text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>إرسال طلب الحجز عبر واتساب</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفروع وساعات العمل (Branches & Opening Hours) -->
+    <section id="branches" class="py-20 bg-crema-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-crema-600 font-bold text-sm tracking-wider uppercase">تفضل بزيارتنا</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-espresso-900 mt-2 mb-4">
+                    فروعنا وساعات العمل اليومية
+                </h2>
+                <p class="text-espresso-700">
+                    نستقبلكم يومياً طوال أيام الأسبوع، مع إمكانية التواصل المباشر مع كل فرع عبر واتساب.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- فرع 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-warm border border-crema-200/70 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">مفتوح الآن</span>
+                            <span class="text-xs font-bold text-crema-600">القاهرة</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-espresso-900 mb-2">فرع الزمالك (الفرع الرئيسي)</h3>
+                        <p class="text-sm text-espresso-700 mb-4"><i class="fa-solid fa-location-dot text-crema-500 ml-1.5"></i>14 شارع البرازيل، متفرع من شارع 26 يوليو، الزمالك</p>
+                        <div class="text-xs text-espresso-700 bg-crema-50 p-3 rounded-2xl space-y-1">
+                            <p><strong>ساعات العمل:</strong> يومياً من 7:30 صباحاً حتى 1:00 بعد منتصف الليل</p>
+                            <p><strong>المميزات:</strong> جلسات خارجية • واي فاي فائق • ركن مخصص للعمل</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="openDirectWhatsApp('استفسار لفرع الزمالك - شارع البرازيل')" class="flex-1 bg-whatsapp-600 hover:bg-whatsapp-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب الفرع</span>
+                        </button>
+                        <a href="https://maps.google.com/?q=Zamalek+Cairo+Espresso+Lab" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-crema-100 hover:bg-crema-200 text-espresso-900 text-sm font-bold transition" title="الموقع على الخريطة">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- فرع 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-warm border border-crema-200/70 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">مفتوح الآن</span>
+                            <span class="text-xs font-bold text-crema-600">الجيزة / أكتوبر</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-espresso-900 mb-2">فرع الشيخ زايد (أركان بلازا)</h3>
+                        <p class="text-sm text-espresso-700 mb-4"><i class="fa-solid fa-location-dot text-crema-500 ml-1.5"></i>أركان بلازا، المرحلة الثانية، محور 26 يوليو، الشيخ زايد</p>
+                        <div class="text-xs text-espresso-700 bg-crema-50 p-3 rounded-2xl space-y-1">
+                            <p><strong>ساعات العمل:</strong> يومياً من 8:00 صباحاً حتى 2:00 بعد منتصف الليل</p>
+                            <p><strong>المميزات:</strong> تراس واسع • موقف سيارات • قائمة فطور كاملة</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="openDirectWhatsApp('استفسار لفرع الشيخ زايد - أركان بلازا')" class="flex-1 bg-whatsapp-600 hover:bg-whatsapp-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب الفرع</span>
+                        </button>
+                        <a href="https://maps.google.com/?q=Arkan+Plaza+Sheikh+Zayed" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-crema-100 hover:bg-crema-200 text-espresso-900 text-sm font-bold transition" title="الموقع على الخريطة">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- فرع 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-warm border border-crema-200/70 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">مفتوح الآن</span>
+                            <span class="text-xs font-bold text-crema-600">الإسكندرية</span>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-espresso-900 mb-2">فرع الإسكندرية (كفر عبده)</h3>
+                        <p class="text-sm text-espresso-700 mb-4"><i class="fa-solid fa-location-dot text-crema-500 ml-1.5"></i>شارع عبد القادر رجب، كفر عبده، بالقرب من سيدي جابر</p>
+                        <div class="text-xs text-espresso-700 bg-crema-50 p-3 rounded-2xl space-y-1">
+                            <p><strong>ساعات العمل:</strong> يومياً من 7:30 صباحاً حتى 1:00 بعد منتصف الليل</p>
+                            <p><strong>المميزات:</strong> أجواء هادئة • مخبوزات طازجة • بيع حبوب البن بالكيلو</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="openDirectWhatsApp('استفسار لفرع الإسكندرية - كفر عبده')" class="flex-1 bg-whatsapp-600 hover:bg-whatsapp-700 text-white text-sm font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>واتساب الفرع</span>
+                        </button>
+                        <a href="https://maps.google.com/?q=Kafr+Abdo+Alexandria" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-crema-100 hover:bg-crema-200 text-espresso-900 text-sm font-bold transition" title="الموقع على الخريطة">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-espresso-950 text-crema-200 pt-16 pb-10 border-t border-espresso-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-espresso-800">
+                <!-- عمود الشعار -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-crema-500 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">إسبريسو لاب</span>
+                    </div>
+                    <p class="text-sm text-crema-300 leading-relaxed">
+                        وجهتك الأولى للقهوة المختصة والمخبوزات الطازجة في مصر. نحمص بشغف ونقدم بجودة لا تُضاهى.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="إنستغرام" class="w-10 h-10 rounded-xl bg-espresso-900 hover:bg-crema-500 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="فيسبوك" class="w-10 h-10 rounded-xl bg-espresso-900 hover:bg-crema-500 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <button onclick="openDirectWhatsApp('تواصل من تذييل الموقع')" aria-label="واتساب" class="w-10 h-10 rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-crema-400 transition">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-crema-400 transition">قائمة المشروبات والمخبوزات</a></li>
+                        <li><a href="#about" class="hover:text-crema-400 transition">قصتنا ومعايير التحميص</a></li>
+                        <li><a href="#booking" class="hover:text-crema-400 transition">حجز طاولة</a></li>
+                        <li><a href="#branches" class="hover:text-crema-400 transition">الفروع وساعات العمل</a></li>
+                    </ul>
+                </div>
+
+                <!-- ساعات العمل -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">ساعات الاستقبال</h4>
+                    <ul class="space-y-2.5 text-sm text-crema-300">
+                        <li class="flex justify-between"><span>السبت - الأربعاء:</span><span>7:30 ص – 1:00 ص</span></li>
+                        <li class="flex justify-between"><span>الخميس - الجمعة:</span><span>7:30 ص – 2:00 ص</span></li>
+                        <li class="pt-2 text-xs text-crema-400">* تتوفر خدمة الاستلام السريع عبر واتساب طوال ساعات العمل.</li>
+                    </ul>
+                </div>
+
+                <!-- النشرة البريدية / العروض -->
+                <div>
+                    <h4 class="font-heading font-bold text-white mb-4">انضم لنادي عشاق القهوة</h4>
+                    <p class="text-sm text-crema-300 mb-3">احصل على خصم 15% على أول طلب محاصيل بن محمصة.</p>
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="بريدك الإلكتروني..." class="w-full bg-espresso-900 border border-espresso-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-crema-500">
+                        <button type="submit" class="bg-crema-500 hover:bg-crema-600 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition shrink-0">اشترك</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-crema-400">
+                <p>© 2026 إسبريسو لاب مصر (Espresso Lab Egypt). جميع الحقوق محفوظة.</p>
+                <p>رقم خدمة العملاء والطلبات عبر واتساب: <span dir="ltr" class="text-crema-200 font-bold">+20 109 489 1522</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر الواتساب العائم (Floating WhatsApp Action Button) -->
+    <button onclick="openDirectWhatsApp('مرحباً إسبريسو لاب، أود الاستفسار عن القائمة والطلبات')" 
+            aria-label="تواصل معنا عبر واتساب"
+            class="fixed bottom-6 left-6 z-40 whatsapp-pulse bg-whatsapp-500 hover:bg-whatsapp-600 text-white w-14 h-14 sm:w-auto sm:px-5 sm:h-14 rounded-full shadow-2xl flex items-center justify-center gap-2.5 transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="hidden sm:inline font-bold text-sm">اطلب عبر واتساب</span>
+    </button>
+
+    <!-- درج سلة الطلبات الجانبي (Slide-Over WhatsApp Order Cart Drawer) -->
+    <div id="cart-overlay" onclick="toggleCartDrawer()" class="fixed inset-0 bg-espresso-950/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full sm:w-[440px] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- رأس السلة -->
+        <div class="p-6 bg-espresso-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping text-crema-400 text-xl"></i>
+                <div>
+                    <h3 class="font-heading font-bold text-lg">سلة طلبك السريع</h3>
+                    <p class="text-xs text-crema-300">تُرسل مباشرة لواتساب الفرع للتجهيز</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer()" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-espresso-800 hover:bg-espresso-700 text-crema-200 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- يتم ملؤها ديناميكياً -->
+        </div>
+
+        <!-- خيارات الإتمام والإرسال لواتساب -->
+        <div id="cart-footer" class="p-6 bg-crema-50 border-t border-crema-200 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-espresso-900 mb-1">فرع الاستلام</label>
+                    <select id="order-branch" class="w-full bg-white border border-crema-200 rounded-xl px-3 py-2 text-xs font-medium text-espresso-900">
+                        <option value="فرع الزمالك">فرع الزمالك</option>
+                        <option value="فرع المعادي">فرع المعادي</option>
+                        <option value="فرع الشيخ زايد">فرع الشيخ زايد</option>
+                        <option value="فرع التجمع الخامس">فرع التجمع الخامس</option>
+                        <option value="فرع الإسكندرية - كفر عبده">فرع الإسكندرية</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-espresso-900 mb-1">نوع الحليب المفضل</label>
+                    <select id="order-milk" class="w-full bg-white border border-crema-200 rounded-xl px-3 py-2 text-xs font-medium text-espresso-900">
+                        <option value="حليب كامل الدسم (قياسي)">حليب كامل الدسم</option>
+                        <option value="حليب خالي الدسم">حليب خالي الدسم</option>
+                        <option value="حليب شوفان (+25 ج.م)">حليب شوفان</option>
+                        <option value="حليب لوز (+25 ج.م)">حليب لوز</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <input type="text" id="order-notes" placeholder="ملاحظات للباريستا (مثلاً: بدون سكر، ثلج إضافي...)" 
+                       class="w-full bg-white border border-crema-200 rounded-xl px-3.5 py-2.5 text-xs text-espresso-900 focus:outline-none focus:border-crema-500">
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-crema-200">
+                <span class="font-bold text-espresso-800">الإجمالي التقديري:</span>
+                <span id="cart-total" class="font-heading text-2xl font-extrabold text-espresso-900">0 ج.م</span>
+            </div>
+
+            <button onclick="checkoutViaWhatsApp()" class="w-full bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold py-4 px-5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2.5 text-base">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>إرسال الطلب عبر واتساب الآن</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- صندوق إشعارات مخصص (Toast Notification - بديل أنيق لـ alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-espresso-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-crema-500/30 flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-crema-400 text-lg"></i>
+            <span id="toast-message">تمت الإضافة إلى سلة الطلبات</span>
+        </div>
+    </div>
+
+    <!-- المنطق البرمجي التفاعلي (JavaScript) -->
+    <script>
+        /**
+         * إعدادات رقم الواتساب الرسمي للمقهى (بصيغة دولية بدون أصفار أو علامة +)
+         * رقم مصر يبدأ بـ 20 متبوعاً برقم الهاتف المحمول (01094891522 -> 201094891522)
+         */
+        const CAFE_WHATSAPP_NUMBER = "201094891522";
+        const CAFE_NAME = "إسبريسو لاب | Espresso Lab";
+
+        /**
+         * بيانات قائمة المشروبات والمخبوزات القياسية للمقهى
+         */
+        const menuItems = [
+            {
+                id: 1,
+                name: "فلات وايت (Flat White)",
+                category: "hot",
+                price: 95,
+                tag: "كلاسيكي",
+                desc: "جرعة ريستريتو مزدوجة مع طبقة مخملية ناعمة من الحليب المبخر.",
+                image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "سبانيش لاتيه مثلج (Iced Spanish Latte)",
+                category: "cold",
+                price: 115,
+                tag: "الأكثر طلباً",
+                desc: "إسبريسو محمص طازجاً مع الحليب المكثف المحلى ومكعبات الثلج النقية.",
+                image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "قهوة مقطرة V60 - إثيوبيا ييرغاتشيف",
+                category: "specialty",
+                price: 120,
+                tag: "محصول فاخر",
+                desc: "تحضير يدوي دقيق يبرز إيحاءات الياسمين والخوخ والحمضيات المنعشة.",
+                image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "كورتادو (Cortado)",
+                category: "hot",
+                price: 85,
+                tag: "مركز",
+                desc: "توازن مثالي بنسبة 1:1 بين الإسبريسو الغني والحليب الدافئ.",
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "كولد برو (Cold Brew 18h)",
+                category: "cold",
+                price: 110,
+                tag: "منعش",
+                desc: "بن مختص منقوع على البارد لمدة 18 ساعة لنكهة سلسة وحموضة منخفضة.",
+                image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "كيميكس (Chemex) - كولومبيا سوبريمو",
+                category: "specialty",
+                price: 130,
+                tag: "تقطير نقي",
+                desc: "كوب فائق النقاء بقوام حريري وإيحاءات الكراميل والشوكولاتة بالحليب.",
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                name: "كرواسون بالزبدة الفرنسية واللوز",
+                category: "bakery",
+                price: 80,
+                tag: "مخبوز طازج",
+                desc: "طبقات مقرمشة محشوة بكريمة اللوز الغنية ومغطاة بشرائح اللوز المحمص.",
+                image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                name: "تشيز كيك سان سيباستيان",
+                category: "bakery",
+                price: 125,
+                tag: "شيف اللاب",
+                desc: "تشيز كيك إسباني كريمي مخبوز بسطح مكرمل يُقدم مع صوص شوكولاتة بلجيكية.",
+                image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                name: "ماتشا لاتيه مثلج (Iced Uji Matcha)",
+                category: "cold",
+                price: 125,
+                tag: "مضاد للأكسدة",
+                desc: "شاي ماتشا ياباني احتفالي مخفوق بعناية مع الحليب البارد ولمسة فانيليا.",
+                image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // حالة السلة والتصفية
+        let cart = [];
+        let activeCategory = 'all';
+        let searchQuery = '';
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            renderCart();
+
+            // تعيين تاريخ اليوم كحد أدنى لحجز الطاولات
+            const dateInput = document.getElementById('book-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            // مستمعات أزرار الفئات
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('bg-espresso-900', 'text-white', 'active');
+                        b.classList.add('bg-crema-100', 'text-espresso-800');
+                    });
+                    btn.classList.add('bg-espresso-900', 'text-white', 'active');
+                    btn.classList.remove('bg-crema-100', 'text-espresso-800');
+                    activeCategory = btn.dataset.category;
+                    renderMenu();
+                });
+            });
+
+            // مستمع البحث
+            document.getElementById('menu-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderMenu();
+            });
+        });
+
+        /**
+         * عرض بطاقات القائمة بناءً على الفئة والبحث
+         */
+        function renderMenu() {
+            const grid = document.getElementById('menu-grid');
+            const noResults = document.getElementById('no-results');
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden shadow-warm border border-crema-200/70 flex flex-col justify-between group hover:shadow-warm-lg transition duration-300">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-espresso-900">
+                            <img src="${item.image}" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/2C1E17/EADBC8?text=${encodeURIComponent(item.name)}';"
+                                 alt="${item.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-espresso-950/80 backdrop-blur-xs text-crema-300 text-xs font-bold">
+                                ${item.tag}
+                            </span>
+                            <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded-xl bg-white/95 text-espresso-900 font-heading font-extrabold text-sm shadow">
+                                ${item.price} ج.م
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-lg font-bold text-espresso-900 mb-2">${item.name}</h3>
+                            <p class="text-sm text-espresso-700 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+                        <button onclick="addToCartById(${item.id})" class="flex-1 bg-espresso-900 hover:bg-crema-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف للسلة</span>
+                        </button>
+                        <button onclick="quickSingleItemWhatsApp('${item.name}', ${item.price})" 
+                                title="اطلب هذا الصنف مباشرة عبر واتساب"
+                                class="bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold py-3 px-3.5 rounded-xl text-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>اطلب</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetMenuFilters() {
+            activeCategory = 'all';
+            searchQuery = '';
+            document.getElementById('menu-search').value = '';
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-espresso-900', 'text-white', 'active');
+                b.classList.add('bg-crema-100', 'text-espresso-800');
+                if (b.dataset.category === 'all') {
+                    b.classList.add('bg-espresso-900', 'text-white', 'active');
+                    b.classList.remove('bg-crema-100', 'text-espresso-800');
+                }
+            });
+            renderMenu();
+        }
+
+        /**
+         * إدارة سلة الطلبات
+         */
+        function addToCartById(id) {
+            const product = menuItems.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            renderCart();
+            showToast(`تمت إضافة "${product.name}" إلى سلة طلبك`);
+        }
+
+        function updateItemQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalEl = document.getElementById('cart-total');
+            const footer = document.getElementById('cart-footer');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalCount;
+            totalEl.textContent = `${totalPrice} ج.م`;
+
+            if (cart.length === 0) {
+                footer.classList.add('opacity-50', 'pointer-events-none');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-crema-100 text-crema-500 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-mug-saucer"></i>
+                        </div>
+                        <p class="font-heading font-bold text-espresso-900">سلة طلباتك فارغة حالياً</p>
+                        <p class="text-xs text-espresso-700 max-w-xs">أضف مشروباتك ومخبوزاتك المفضلة من القائمة وسنجهز لك رسالة واتساب منسقة لإرسالها للفرع.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('opacity-50', 'pointer-events-none');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-crema-50 p-3.5 rounded-2xl border border-crema-200/70">
+                    <div class="flex-1">
+                        <h4 class="font-heading font-bold text-sm text-espresso-900">${item.name}</h4>
+                        <span class="text-xs font-bold text-crema-600">${item.price} ج.م × ${item.qty} = ${item.price * item.qty} ج.م</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white border border-crema-200 rounded-xl p-1">
+                        <button onclick="updateItemQty(${item.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-crema-100 text-espresso-900 font-bold transition">-</button>
+                        <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                        <button onclick="updateItemQty(${item.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-crema-100 text-espresso-900 font-bold transition">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        /**
+         * إجراءات واتساب الفعلية (WhatsApp Deep Links)
+         */
+
+        // 1. فتح محادثة واتساب مباشرة مع سياق مخصص
+        function openDirectWhatsApp(contextText) {
+            const message = `مرحباً *${CAFE_NAME}* ☕\n(${contextText})\nأرجو إفادتي بتفاصيل الطلب / الخدمة.`;
+            launchWhatsApp(message);
+        }
+
+        // 2. طلب صنف واحد مباشرة بضغطة زر
+        function quickSingleItemWhatsApp(itemName, price) {
+            const message = `مرحباً *${CAFE_NAME}* ☕\nأرغب في طلب سريع (استلام من الفرع):\n\n• *الصنف:* ${itemName}\n• *الكمية:* 1\n• *السعر:* ${price} ج.م\n\nيرجى تأكيد التجهيز.`;
+            launchWhatsApp(message);
+        }
+
+        // 3. إرسال السلة الكاملة عبر واتساب
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) return;
+
+            const branch = document.getElementById('order-branch').value;
+            const milk = document.getElementById('order-milk').value;
+            const notes = document.getElementById('order-notes').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const itemsLines = cart.map((item, idx) => 
+                `${idx + 1}. *${item.name}* (×${item.qty}) — ${item.price * item.qty} ج.م`
+            ).join('\n');
+
+            let message = `مرحباً *${CAFE_NAME}* ☕\nأود تأكيد طلب استلام من الفرع:\n\n`;
+            message += `📍 *الفرع:* ${branch}\n`;
+            message += `🥛 *خيار الحليب:* ${milk}\n\n`;
+            message += `📋 *تفاصيل الطلب:*\n${itemsLines}\n\n`;
+            message += `💰 *الإجمالي التقديري:* ${totalPrice} ج.م\n`;
+            if (notes) {
+                message += `📝 *ملاحظات إضافية:* ${notes}\n`;
+            }
+            message += `\nشكراً لكم!`;
+
+            launchWhatsApp(message);
+        }
+
+        // 4. إرسال طلب حجز طاولة عبر واتساب
+        function submitTableBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('book-name').value.trim();
+            const branch = document.getElementById('book-branch').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const guests = document.getElementById('book-guests').value;
+            const notes = document.getElementById('book-notes').value.trim();
+
+            let message = `مرحباً *${CAFE_NAME}* ☕\nأرغب في *حجز طاولة* بالبيانات التالية:\n\n`;
+            message += `👤 *الاسم:* ${name}\n`;
+            message += `📍 *الفرع:* ${branch}\n`;
+            message += `📅 *التاريخ:* ${date}\n`;
+            message += `⏰ *الوقت:* ${time}\n`;
+            message += `👥 *عدد الأفراد:* ${guests}\n`;
+            if (notes) {
+                message += `📝 *ملاحظات وتفضيلات:* ${notes}\n`;
+            }
+            message += `\nفي انتظار تأكيدكم الكريم.`;
+
+            launchWhatsApp(message);
+        }
+
+        // الدالة المركزية لفتح رابط واتساب الرسمي
+        function launchWhatsApp(text) {
+            const encodedText = encodeURIComponent(text);
+            const url = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodedText}`;
+            showToast("جاري تحويلك إلى تطبيق واتساب...");
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast("تم اشتراكك بنجاح! كود الخصم: ESPRESSO15");
+        }
+
+        /**
+         * إظهار إشعار بصري لطيف للمستخدم
+         */
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+
+            box.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
